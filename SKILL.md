@@ -1,107 +1,51 @@
 ---
 name: code-understanding-top-stars-maintainer
-description: 维护 GitHub 代码理解工具精选列表仓库。当用户提到「更新 code-understanding-top-stars」、「维护代码理解列表」、「检查 code-understanding 星数变化」、「整理 code-understanding-top-stars」时触发。执行抓取、排序、作者简介、描述更新、提交推送等完整维护流程。NOT for 代码分析本身。
+description: 维护 GitHub 代码理解工具精选列表。当用户提到「更新 code-understanding-top-stars」、「维护代码理解列表」、「检查 code-understanding 星数变化」时触发。NOT for 代码分析本身。
 ---
 
 # code-understanding-top-stars-maintainer
 
-维护 [wind8ai/code-understanding-top-stars](https://github.com/wind8ai/code-understanding-top-stars) 列表仓库的标准流程。
+维护 [wind8ai/code-understanding-top-stars](https://github.com/wind8ai/code-understanding-top-stars) 排行榜。
 
-## Monorepo 布局
+**完整规范见 top-stars-ops，本文件仅类目入口与路径。**
 
-本 skill 由 [top-stars-ops](https://github.com/wind8ai/top-stars-ops) monorepo 编排：
+## 必读（执行前）
+
+1. [docs/top-stars-ops-spec.md](https://github.com/wind8ai/top-stars-ops/blob/main/docs/top-stars-ops-spec.md)
+2. [registry/categories.yaml](https://github.com/wind8ai/top-stars-ops/blob/main/registry/categories.yaml) — 类目 `code-understanding`
+
+## Monorepo 路径
 
 | 路径 | 远程 |
 |------|------|
 | `lists/code-understanding-top-stars/` | `git@github.com:wind8ai/code-understanding-top-stars.git` |
 | `maintainers/code-understanding-top-stars-maintainer/` | `git@github.com:wind8ai/code-understanding-top-stars-maintainer.git` |
 
+## 维护命令
+
 ```bash
 git clone --recurse-submodules git@github.com:wind8ai/top-stars-ops.git
-cd top-stars-ops/lists/code-understanding-top-stars
-```
+cd top-stars-ops
 
-## 仓库信息
+./scripts/export-star-list.sh code-understanding
+./scripts/diff-registry.sh code-understanding
+./scripts/render-readme.py code-understanding
 
-- **主题**：代码理解工具精选 — 架构梳理 · API 提取 · CLI 转化 · 模块拆解
-- **正式列表上限**：24 个
-- **候选池上限**：24 个
-- **排序规则**：按 GitHub Star 总数倒序
-- **星数展示**：量级格式（64k、1.0k...）
-- **维护者**：wind8
-
----
-
-## 收录规则摘要
-
-### 来源
-
-- 仅收录 wind8ai GitHub Stars 中 `code-understanding` 列表的仓库
-- 地址：https://github.com/stars/wind8ai/lists/code-understanding
-- **注意**：列表有分页，必须翻完所有页
-
-### 收录条件
-
-1. 以 wind8ai 的 star 为准，star 即收录，无需二次判断
-2. 已公开（public repo）
-3. Star ≥ 500（除非有特殊代表性）
-4. 正式列表 Top 24；其余进候选池
-
-### 剔除规则
-
-- 剔除时在 README.md 对应条目**标题**旁注明 `❌ [YYYY-MM-DD] 原因`
-
----
-
-## README 条目格式
-
-```markdown
-## N. repository-name (Xk ⭐)
-
-**🔗** https://github.com/owner/repo  
-**🍴** Fork Xk | **🔄** Updated YYYY-MM-DD  
-**👤** 作者简介（1句话）
-
-> 仓库描述（精炼到 1-3 句话）
-
-**匹配能力：** 📊 标签1 · 🏗️ 标签2 · 🔍 标签3
-```
-
-README 底部维护**分类索引**（代码图谱 & 架构分析、API 提取 & 文档生成、CLI 转化 & 框架等）。
-
----
-
-## 双语策略
-
-- **README.md** 与 **README.en.md** 必须同步，同一 commit 提交
-
----
-
-## 维护流程
-
-### Step 1：拉取最新
-
-```bash
-cd top-stars-ops/lists/code-understanding-top-stars
-git pull
-```
-
-### Step 2：抓取列表（翻完所有页）
-
-1. 访问 https://github.com/stars/wind8ai/lists/code-understanding
-2. 核对星数变化、新增/剔除项
-3. 整理变化清单，**等八风确认后再写文件**
-
-### Step 3：更新并提交
-
-```bash
+cd lists/code-understanding-top-stars
 git add README.md README.en.md
-git commit -m "chore: update code-understanding-top-stars YYYY-MM-DD"
+git commit -m "chore: update code-understanding-top-stars $(date +%F)"
+git push
+
+cd ../..
+git add lists/code-understanding-top-stars registry/code-understanding.json
+git commit -m "chore: bump code-understanding submodule and registry"
 git push
 ```
 
----
+## 确认门
+
+批量改描述 / 新增收录 / 剔除 → **等八风确认后再写文件**。
 
 ## Git 身份
 
-列表仓提交使用 wind8ai 身份（`~/.gitconfig-wind8ai`）。
+列表仓提交使用 wind8ai（`~/.gitconfig-wind8ai`）。
